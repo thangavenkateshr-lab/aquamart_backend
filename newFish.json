@@ -1,0 +1,134 @@
+
+[
+  {
+    "name": "Fresh Seer Fish",
+    "price": 850,
+    "description": "Fresh and premium quality Seer fish, perfect for delicious seafood dishes.",
+    "ratings": 4.5,
+    "images": [
+      { "file_name": "https://images.unsplash.com/photo-1510130387422-82bed34b37e9?w=800" },
+      { "file_name": "https://images.unsplash.com/photo-1535399831218-d5bd36d1a6b3?w=800" }
+    ],
+    "category": "Fresh Fish",
+    "stock": 25,
+    "noOfReviews": 0,
+    "reviews": []
+  },
+  {
+    "name": "Fresh Tiger Prawns",
+    "price": 650,
+    "description": "Juicy and fresh tiger prawns, ideal for frying, grilling and curries.",
+    "ratings": 4.8,
+    "images": [
+      { "file_name": "https://images.unsplash.com/photo-1565680018434-b513d5e5fd47?w=800" }
+    ],
+    "category": "Prawns",
+    "stock": 30,
+    "noOfReviews": 0,
+    "reviews": []
+  },
+  {
+    "name": "Fresh Blue Crab",
+    "price": 550,
+    "description": "Fresh blue crab with delicious meat, suitable for traditional seafood recipes.",
+    "ratings": 4.6,
+    "images": [
+      { "file_name": "https://images.unsplash.com/photo-1559737558-2f5a35f4523b?w=800" }
+    ],
+    "category": "Crabs",
+    "stock": 18,
+    "noOfReviews": 0,
+    "reviews": []
+  },
+  {
+    "name": "Fresh Squid",
+    "price": 480,
+    "description": "Tender and fresh squid, great for rings, stir fry and spicy seafood dishes.",
+    "ratings": 4.4,
+    "images": [
+      { "file_name": "https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?w=800" }
+    ],
+    "category": "Squid",
+    "stock": 20,
+    "noOfReviews": 0,
+    "reviews": []
+  },
+  {
+    "name": "Premium Lobster",
+    "price": 1450,
+    "description": "Premium quality lobster with rich flavour, perfect for special seafood meals.",
+    "ratings": 4.9,
+    "images": [
+      { "file_name": "https://images.unsplash.com/photo-1559737558-2f5a35f4523b?w=800" }
+    ],
+    "category": "Lobster",
+    "stock": 10,
+    "noOfReviews": 0,
+    "reviews": []
+  },
+  {
+    "name": "Dry Anchovy Fish",
+    "price": 300,
+    "description": "Traditional sun-dried anchovy fish, perfect for spicy South Indian recipes.",
+    "ratings": 4.3,
+    "images": [
+      { "file_name": "https://images.unsplash.com/photo-1510130387422-82bed34b37e9?w=800" }
+    ],
+    "category": "Dry Fish",
+    "stock": 40,
+    "noOfReviews": 0,
+    "reviews": []
+  },
+  {
+    "name": "Premium Tuna Fillet",
+    "price": 950,
+    "description": "Fresh tuna fillet with firm texture, suitable for grilling and pan searing.",
+    "ratings": 4.7,
+    "images": [
+      { "file_name": "https://images.unsplash.com/photo-1535399831218-d5bd36d1a6b3?w=800" }
+    ],
+    "category": "Fish Fillets",
+    "stock": 15,
+    "noOfReviews": 0,
+    "reviews": []
+  },
+  {
+    "name": "Fresh Sardine",
+    "price": 280,
+    "description": "Fresh sardines with rich natural flavour, ideal for curry and shallow frying.",
+    "ratings": 4.2,
+    "images": [
+      { "file_name": "https://images.unsplash.com/photo-1510130387422-82bed34b37e9?w=800" }
+    ],
+    "category": "Fresh Fish",
+    "stock": 35,
+    "noOfReviews": 0,
+    "reviews": []
+  },
+  {
+    "name": "Premium Goldfish",
+    "price": 250,
+    "description": "Beautiful ornamental goldfish suitable for home aquariums.",
+    "ratings": 4.8,
+    "images": [
+      { "file_name": "https://images.unsplash.com/photo-1524704654690-b56c05c78a00?w=800" }
+    ],
+    "category": "Goldfish",
+    "stock": 12,
+    "noOfReviews": 0,
+    "reviews": []
+  },
+  {
+    "name": "Premium Betta Fish",
+    "price": 350,
+    "description": "Colourful ornamental Betta fish with elegant fins, suitable for aquariums.",
+    "ratings": 4.9,
+    "images": [
+      { "file_name": "https://images.unsplash.com/photo-1522069169874-c58ec4b76be5?w=800" }
+    ],
+    "category": "Betta Fish",
+    "stock": 14,
+    "noOfReviews": 0,
+    "reviews": []
+  }
+]
