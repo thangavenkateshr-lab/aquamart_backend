@@ -5,6 +5,6 @@ const router = express.Router();
 
 router.route('/create/wishlist').post(isAuthenticatedUser, createWishList);
 router.route('/wishlists').get(isAuthenticatedUser, getWishLists);
-router.route('/delete/wishlist/:id').delete(isAuthenticatedUser, deleteWishList);
+router.route('/delete/wishlist').delete(isAuthenticatedUser, deleteWishList);
 
 module.exports = router;

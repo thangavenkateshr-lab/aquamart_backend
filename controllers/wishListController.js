@@ -33,16 +33,13 @@ exports.getWishLists = catchAsyncError(async(req, res, next) => {
 });
 
 exports.deleteWishList = catchAsyncError(async(req, res, next) => {
-    const wishLists = await WishList.find({user : req.user.id});
-    if(wishLists.length == 0){
-        return next(new ErrorHandler('WishLists was empty', 404));
+    const wishList = await WishList.findOneAndDelete({_id : req.body.id, user : req.user.id});
+    if(!wishList){
+        return next(new ErrorHandler('Wishlists not found', 404));
     }
-    const filteredWishLists = wishLists.filter((item) =>  item._id.toString() === req.params.id.toString());
-    if (filteredWishLists.length === 0) {
-        return next(new ErrorHandler("Cart not found", 404));
-    }
-    await WishList.findByIdAndDelete(filteredWishLists[0]._id);
-    res.status(201).send({
-        success : true
+    res.status(201).json({
+        success : true,
+        message: 'Wishlist item removed successfully',
+        id: wishList._id
     });
 });

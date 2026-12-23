@@ -37,36 +37,36 @@ exports.getCarts = catchAsyncError(async(req, res, next) => {
     });
 });
 
-exports.updateCarts = catchAsyncError(async(req, res, next) => {
-    const { quantity } = req.body;
-    const cart = await Cart.findById(req.params.id);
-    if(!cart){
-        return next(new ErrorHandler('Cart not found', 404));
+exports.updateCart = catchAsyncError(async(req, res, next) => {
+    const { id, quantity } = req.body;
+    const carts = await Cart.find({user : req.user.id});
+    if(carts.length == 0){
+        return next(new ErrorHandler('Your cart is empty', 404));
     }
-    cart.quantity = quantity;
-    await cart.save();
-    res.status(201).send({
+    const cart = await Cart.findByIdAndUpdate(req.body.id, {
+        quantity
+    }, {
+        new : true
+    });
+    res.status(201).json({
         success : true,
+        cart
     });
 });
 
-exports.deleteCart = catchAsyncError(async (req, res, next) => {
-    const carts = await Cart.find({ user: req.user.id });
-    if (carts.length === 0) {
-        return next(new ErrorHandler("Your cart is empty", 404));
+
+exports.deleteCart = catchAsyncError(async(req, res, next) => {
+    const { id } = req.body;
+    const cart = await Cart.findOneAndDelete({
+        _id: id,
+        user: req.user.id
+    });
+    if(!cart){
+        return next(new ErrorHandler('Cart item not found', 404));
     }
-    const filteredCart = carts.filter(
-        (item) =>  item._id.toString() === req.params.id.toString()
-    );
-
-    if (filteredCart.length === 0) {
-        return next(new ErrorHandler("Cart not found", 404));
-    }
-
-    await Cart.findByIdAndDelete(filteredCart[0]._id);
-
     res.status(200).json({
         success: true,
-        message: "Cart removed successfully"
+        message: 'Cart item removed successfully',
+        id: cart._id
     });
 });
