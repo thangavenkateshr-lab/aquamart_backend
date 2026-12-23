@@ -2,7 +2,7 @@ const Order = require('../models/orderModel');
 const Fish = require('../models/fishModel');
 const Address = require('../models/addressModel');
 const catchAsyncError = require('../middwares/catchAsyncError');
-const ErrorHandler = require('../utils/ErrorHandler');
+const ErrorHandler = require('../utils/errorHandler');
 
 
 // Create New Order
@@ -29,7 +29,7 @@ exports.createOrder = catchAsyncError( async (req, res, next) => {
         return next(new ErrorHandler(`Fish not found: ${item.product}`, 404));
       }
 
-      if (!fish.isAvailable || fish.isAvailable !== 'available') {
+      if (!fish.stock === 0) {
         return next(new ErrorHandler(`${fish.name} is currently unavailable`, 400));
       }
       const quantity = Number(item.quantity);
@@ -76,7 +76,7 @@ exports.getMyOrders =catchAsyncError(async (req, res, next) => {
       .populate('address')
       .populate(
         'items.product',
-        'name price images category'
+        'name price images category isVeg'
       )
       .sort({ createdAt: -1 });
     res.status(200).json({

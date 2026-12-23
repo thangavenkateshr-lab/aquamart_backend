@@ -10,23 +10,23 @@ const addressSchema = new mongoose.Schema({
         type : String,
         required : true
     },
-    country : {
+    state : {
         type : String,
-        required : true
+        required : [true, 'Please enter your state']
+    },
+    district : {
+        type : String,
+        required : [true, 'Please enter your district']
     },
     city : {
         type : String,
-        required : true
-    },
-    phoneNo : {
-        type : String,
-        required : true
+        required : [true, 'Please enter your city']
     },
     postalCode : {
         type : String,
-        required : true
+        required : [true, 'Please enter your postal code']
     }
-}, {timestamps : true});
+},{timestamps : true});
 
 const addressModel = mongoose.model('Address', addressSchema);
 

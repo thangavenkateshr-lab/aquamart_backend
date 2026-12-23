@@ -4,6 +4,7 @@ const APIFeatures = require('../utils/apiFeatures');
 const ErrorHandler = require('../utils/errorHandler');
 exports.getFish = async(req,res,next) =>{
     const resPerPage = 5;
+    console.log(req.query)
     const apiFeature = new APIFeatures(Fish.find(),req.query).search().filter();
     const fishes = await apiFeature.query;
     if(fishes.length == 0){
