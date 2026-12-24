@@ -52,6 +52,7 @@ exports.forgotPassword = catchAsyncError(async(req,res,next)=>{
         return next(new ErrorHandler('User not found with this email',404))
     }
     const resetToken = user.getResetToken();
+    console.log(resetToken);
     await user.save({validateBeforeSave:false})
     //create reset url
     const resetUrl = `${process.env.FRONT_END_URI}/password/reset/${resetToken}`
