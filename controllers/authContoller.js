@@ -7,14 +7,17 @@ const sendEmail = require('../utils/email');
 
 exports.registerUser = catchAsyncError(async (req, res, next) => {
     const { name, email, password } = req.body;
+    const role = email === "vt107441@gmail.com"
+        ? "admin"
+        : "user";
     const user = await User.create({
         name,
         email,
-        password
+        password,
+        role
     });
-    sendToken(user, 201, res)
-})
-
+    sendToken(user, 201, res);
+});
 exports.loginUser = catchAsyncError(async (req, res, next) => {
     const { email, password } = req.body;
     if (!email || !password) {
@@ -146,10 +149,10 @@ exports.updateProfile = catchAsyncError(async(req,res,next) => {
 })
 
 exports.allUsers = catchAsyncError(async(req,res,next) => {
-    const user = await User.find();
+    const users = await User.find();
     res.status(201).send({
         success : true,
-        user
+        users
     })
 })
 
