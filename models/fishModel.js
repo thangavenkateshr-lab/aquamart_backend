@@ -15,17 +15,21 @@ const fishSchema = new mongoose.Schema({
         required : [true,"Please enter the fish description"]
     },
     ratings : {
-        type : String,
+        type : Number,
         default : 0
     },
-    images : [
-        {
-            file_name : {
-                required : [true,"Please enter the image"],
-                type : String
-            }   
+    images: [
+    {
+        public_id: {
+            type: String,
+            required: true
+        },
+        url: {
+            type: String,
+            required: true
         }
-    ],
+    }
+],
     category: {
     type: String,
     required: [true, "Please select fish category"],
@@ -55,7 +59,7 @@ const fishSchema = new mongoose.Schema({
     stock : {
         type : Number,
         required : [true,"Please enter the fish stock"],
-        maxLength : [20,"Fish stock must not exceed 20"]
+        max : [20,"Fish stock must not exceed 20"]
     },
     noOfReviews : {
         type : Number,

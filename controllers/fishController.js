@@ -2,6 +2,8 @@ const catchAsyncError = require('../middwares/catchAsyncError');
 const Fish = require('../models/fishModel');
 const APIFeatures = require('../utils/apiFeatures');
 const ErrorHandler = require('../utils/errorHandler');
+const uploadToCloudinary = require('../utils/uploaddToCloudinary');
+const cloudinary = require('../config/cloudinary');
 exports.getFish = async(req,res,next) =>{
     const resPerPage = 5;
     console.log(req.query)
@@ -16,14 +18,24 @@ exports.getFish = async(req,res,next) =>{
         fishes
     })
 }
-exports.newFish = catchAsyncError(async(req,res,next) =>{
+
+exports.newFish = catchAsyncError(async (req, res, next) => {
     req.body.user = req.user.id;
-    const fish =await Fish.create(req.body)
-    res.status(201).send({
-        Success : true,
+    if (!req.files || req.files.length === 0) {
+        return next(new ErrorHandler('Please upload fish images', 400));
+    }
+    const images = await Promise.all(
+        req.files.map(file =>
+            uploadToCloudinary(file.buffer)
+        )
+    );
+    req.body.images = images;
+    const fish = await Fish.create(req.body);
+    res.status(201).json({
+        success: true,
         fish
-    })
-})
+    });
+});
 
 exports.singleFish = async(req,res,next) =>{
     const fish = await Fish.findById(req.params.id)
@@ -41,31 +53,65 @@ exports.singleFish = async(req,res,next) =>{
     })
 }
 
-exports.updateFish = async(req,res,next) =>{
+exports.updateFish = catchAsyncError(async (req, res, next) => {
     let fish = await Fish.findById(req.params.id);
-    if(!fish){
-      return next(new ErrorHandler('Fishes not found',404));
+    if (!fish) {
+        return next(new ErrorHandler('Fish not found', 404));
     }
-    fish = await Fish.findByIdAndUpdate(req.params.id,req.body,{
-        new : true
-    })
-    res.status(201).send({
-        success : true,
-        fish
-    })
-}
+    let images = fish.images;
+    if (req.files && req.files.length > 0) {
+        const uploadedImages = await Promise.all(
+            req.files.map(file =>
+                uploadToCloudinary(file.buffer)
+            )
+        );
+        images = uploadedImages;
+    }
+    const updatedFish = await Fish.findByIdAndUpdate(
+        req.params.id,
+        {
+            ...req.body,
+            images
+        },
+        {
+            new: true,
+            runValidators: true
+        }
+    );
+    if (req.files && req.files.length > 0) {
+        await Promise.all(
+            fish.images.map(image =>
+                cloudinary.uploader.destroy(image.public_id)
+            )
+        );
+    }
+    res.status(200).json({
+        success: true,
+        fish: updatedFish
+    });
+});
 
-exports.deleteFish = async(req,res,next) =>{
-    const fishId =await Fish.findById(req.params.id)
-    if(!fishId){
-      return next(new ErrorHandler('Fishes not found',404));
+exports.deleteFish = catchAsyncError(async (req, res, next) => {
+
+    const fish = await Fish.findById(req.params.id);
+
+    if (!fish) {
+        return next(new ErrorHandler('Fish not found', 404));
     }
-    const fish =await Fish.findByIdAndDelete(req.params.id);
-    res.status(201).send({
-        success : true,
-        fishId
-    })
-}
+
+    await Promise.all(
+        fish.images.map(image =>
+            cloudinary.uploader.destroy(image.public_id)
+        )
+    );
+
+    await fish.deleteOne();
+
+    res.status(200).json({
+        success: true,
+        message: 'Fish deleted successfully'
+    });
+});
 
 exports.createReviews = catchAsyncError(async(req,res,next) => {
     const {fishId,ratings,comments} = req.body;
